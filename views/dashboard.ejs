@@ -12,12 +12,61 @@
         <p>Username: <%= email %>
         </p>
 
+        <!-- Volunteer Projects -->
+        <section class="volunteer-projects">
+            <h2>My Volunteer Projects</h2>
+
+            <% if (volunteerProjects && volunteerProjects.length> 0) { %>
+
+                <% volunteerProjects.forEach(project=> { %>
+
+                    <div class="project-card">
+                        <h3>
+                            <%= project.title %>
+                        </h3>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric' , month: 'long' ,
+                                day: 'numeric' , timeZone: 'UTC' }) %>
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <%= project.location %>
+                        </p>
+
+                        <p>
+                            <a href="/project/<%= project.project_id %>">
+                                View Project
+                            </a>
+                        </p>
+
+                        <form action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                            <button type="submit">
+                                Remove My Volunteer Registration
+                            </button>
+                        </form>
+                    </div>
+
+                    <% }); %>
+
+                        <% } else { %>
+
+                            <p>You have not volunteered for any projects yet.</p>
+                            <a href="/projects">Browse Service Projects</a>
+
+                            <% } %>
+        </section>
+
+        <!-- Admin Links -->
         <% if (user && user.role_name==='admin' ) { %>
             <div class="admin-links">
                 <h3>Administration</h3>
                 <a href="/users">View Registered Users</a>
             </div>
             <% } %>
+
     </main>
 
     <%- include('partials/footer') %>

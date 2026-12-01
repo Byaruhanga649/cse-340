@@ -43,19 +43,50 @@
                             <% } %>
         </div>
 
-        <p>
-            <a href="/edit-project/<%= project.project_id %>">
-                Edit Project
-            </a>
-        </p>
+        <!-- Volunteer Section -->
+        <% if (isLoggedIn) { %>
 
-        <p>
-            <a href="/project/<%= project.project_id %>/assign-categories">
-                Edit Categories
-            </a>
-        </p>
+            <div class="volunteer-section">
+                <h2>Volunteer for this Project</h2>
 
-        <a href="/projects">Back to Projects</a>
+                <% if (isVolunteer) { %>
+
+                    <p>You have already signed up to volunteer for this project.</p>
+
+                    <form action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                        <button type="submit">
+                            Remove My Volunteer Registration
+                        </button>
+                    </form>
+
+                    <% } else { %>
+
+                        <p>Would you like to help with this project?</p>
+
+                        <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                            <button type="submit">
+                                Volunteer for This Project
+                            </button>
+                        </form>
+
+                        <% } %>
+            </div>
+
+            <% } %>
+
+                <p>
+                    <a href="/edit-project/<%= project.project_id %>">
+                        Edit Project
+                    </a>
+                </p>
+
+                <p>
+                    <a href="/project/<%= project.project_id %>/assign-categories">
+                        Edit Categories
+                    </a>
+                </p>
+
+                <a href="/projects">Back to Projects</a>
 
     </section>
 

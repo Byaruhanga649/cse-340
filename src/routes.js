@@ -42,13 +42,37 @@ import {
     showUsers
 } from './controllers/users.js';
 
+// Volunteer controller
+import {
+    processVolunteerSignup,
+    processVolunteerRemoval
+} from './controllers/volunteers.js';
+
 const router = express.Router();
+
+// ========================================
+// SERVICE PROJECT ROUTES
+// ========================================
 
 // Upcoming service projects
 router.get('/projects', showProjectsPage);
 
 // Individual service project details
 router.get('/project/:id', showProjectDetailsPage);
+
+// Volunteer for a service project - Logged-in users only
+router.post(
+    '/project/:id/volunteer',
+    requireLogin,
+    processVolunteerSignup
+);
+
+// Remove volunteer registration - Logged-in users only
+router.post(
+    '/project/:id/remove-volunteer',
+    requireLogin,
+    processVolunteerRemoval
+);
 
 // Display new project form - Admin only
 router.get('/new-project', requireRole('admin'), showNewProjectForm);
@@ -68,6 +92,11 @@ router.get('/project/:id/assign-categories', requireRole('admin'), showAssignCat
 // Process category assignment form - Admin only
 router.post('/project/:id/assign-categories', requireRole('admin'), processAssignCategoriesForm);
 
+
+// ========================================
+// ORGANIZATION ROUTES
+// ========================================
+
 // Individual organization details
 router.get('/organization/:id', showOrganizationDetailsPage);
 
@@ -82,6 +111,11 @@ router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationF
 
 // Process edit organization form - Admin only
 router.post('/edit-organization/:id', requireRole('admin'), organizationValidation, processEditOrganizationForm);
+
+
+// ========================================
+// CATEGORY ROUTES
+// ========================================
 
 // Display new category form - Admin only
 router.get('/new-category', requireRole('admin'), showNewCategoryForm);
@@ -98,19 +132,25 @@ router.post('/edit-category/:id', requireRole('admin'), categoryValidation, proc
 // Individual category details
 router.get('/category/:id', showCategoryDetailsPage);
 
-// User registration routes
+
+// ========================================
+// USER AUTHENTICATION ROUTES
+// ========================================
+
+// User registration
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
-// User login and logout routes
+// User login and logout
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 
-// Protected dashboard route
+// Protected dashboard
 router.get('/dashboard', requireLogin, showDashboard);
 
 // Registered users page - Admin only
 router.get('/users', requireRole('admin'), showUsers);
+
 
 export default router;

@@ -15,6 +15,8 @@ import {
     getAllOrganizations
 } from '../models/organizations.js';
 
+import { checkVolunteer } from '../models/volunteers.js';
+
 import { body, validationResult } from 'express-validator';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
@@ -83,10 +85,26 @@ const showProjectDetailsPage = async (req, res) => {
         }
 
         const categories = await getCategoriesByProjectId(id);
+
+        // Check whether the logged-in user has volunteered
+        let isVolunteer = false;
+
+        if (req.session.user) {
+            isVolunteer = await checkVolunteer(
+                id,
+                req.session.user.user_id
+            );
+        }
+
         const title = project.title;
 
-        res.render("project", { title, project, categories });
-
+        res.render("project", {
+            title,
+            project,
+            categories,
+            isVolunteer,
+            isLoggedIn: Boolean(req.session.user)
+        });
     } catch (error) {
         console.error("PROJECT DETAILS ERROR:", error);
         res.status(500).send("Unable to retrieve project details.");
